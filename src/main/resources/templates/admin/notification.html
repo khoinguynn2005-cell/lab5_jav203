@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quản trị thông báo')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="narrow">
+    <h1>Chọn kiểu thông báo</h1>
+    <p class="muted">Lựa chọn này áp dụng cho mọi sinh viên đăng ký sau đó.</p>
+
+    <p class="alert success" th:if="${thongBaoThanhCong}" th:text="${thongBaoThanhCong}"></p>
+    <p class="alert error" th:if="${thongBaoLoi}" th:text="${thongBaoLoi}"></p>
+
+    <form th:action="@{/admin/notification}" method="post">
+        <!-- entry.key là tên bean, entry.value là object bean -->
+        <label class="choice" th:each="entry : ${cacKenh}">
+            <input type="radio" name="maKenh" th:value="${entry.key}"
+                   th:checked="${entry.value == kenhDangChon}">
+            <span th:text="${entry.value.tenKenh}"></span>
+        </label>
+        <div class="actions">
+            <button class="button" type="submit">Áp dụng</button>
+        </div>
+    </form>
+
+    <h2>Nội dung xem trước: <span th:text="${xemTruoc.tenKenh}"></span></h2>
+    <p class="notification" th:text="${xemTruoc.noiDung}"></p>
+</main>
+</body>
+</html>

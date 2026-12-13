@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Danh sách workshop')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>Danh sách workshop</h1>
+    <p class="muted">
+        Mỗi workshop nhận tối đa <strong th:text="${gioiHan.toiDaMoiWorkshop}"></strong> sinh viên.
+        Liên hệ: <span th:text="${donVi.email}"></span>
+    </p>
+
+    <p class="alert success" th:if="${thongBaoThanhCong}" th:text="${thongBaoThanhCong}"></p>
+    <p class="alert error" th:if="${thongBaoLoi}" th:text="${thongBaoLoi}"></p>
+
+    <section th:if="${thongBao}">
+        <h2>Thông báo đã gửi: <span th:text="${thongBao.tenKenh}"></span></h2>
+        <p class="notification" th:text="${thongBao.noiDung}"></p>
+    </section>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Workshop</th>
+                <th>Diễn giả</th>
+                <th>Thời gian</th>
+                <th>Địa điểm</th>
+                <th>Còn lại</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="muc : ${danhSachWorkshop}">
+                <td th:text="${muc.workshop.tenWorkshop}"></td>
+                <td th:text="${muc.workshop.dienGia}"></td>
+                <td th:text="${#temporals.format(muc.workshop.thoiGianBatDau, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${muc.workshop.diaDiem}"></td>
+                <td th:text="|${muc.soChoConLai} / ${muc.gioiHanCho}|"></td>
+                <td>
+                    <a class="button" th:unless="${muc.hetCho}"
+                       th:href="@{/workshops/{maWorkshop}/register(maWorkshop=${muc.workshop.ma})}">Đăng ký</a>
+                    <span class="badge" th:if="${muc.hetCho}">Hết chỗ</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

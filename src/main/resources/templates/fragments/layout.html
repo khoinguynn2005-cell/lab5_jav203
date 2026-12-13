@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Đăng ký Workshop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+    <a class="brand" th:href="@{/workshops}">Đăng ký Workshop</a>
+    <nav>
+        <a th:href="@{/workshops}">Danh sách workshop</a>
+        <a th:href="@{/registrations}">Danh sách đăng ký</a>
+        <a th:href="@{/admin/notification}">Quản trị thông báo</a>
+        <a th:href="@{/scope}">Kiểm tra scope</a>
+    </nav>
+    <!-- @tênBean: Thymeleaf đọc thẳng bean từ Spring -->
+    <span class="site-info"
+          th:text="|${@donViToChuc.ten} · Học kỳ ${@hocKy.ten} (${@hocKy.namHoc})|"></span>
+</header>
+</body>
+</html>

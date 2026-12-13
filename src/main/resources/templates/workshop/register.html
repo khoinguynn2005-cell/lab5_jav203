@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đăng ký workshop')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="narrow">
+    <h1 th:text="${thongTin.workshop.tenWorkshop}"></h1>
+    <p class="muted">
+        <span th:text="${thongTin.workshop.dienGia}"></span> ·
+        <span th:text="${#temporals.format(thongTin.workshop.thoiGianBatDau, 'dd/MM/yyyy HH:mm')}"></span> ·
+        <span th:text="${thongTin.workshop.diaDiem}"></span>
+    </p>
+    <p>Số chỗ còn lại:
+        <strong th:text="|${thongTin.soChoConLai} / ${thongTin.gioiHanCho}|"></strong>
+    </p>
+
+    <p class="alert error" th:if="${thongBaoLoi}" th:text="${thongBaoLoi}"></p>
+    <p class="alert warning" th:if="${thongTin.hetCho and thongBaoLoi == null}">Workshop này đã hết chỗ.</p>
+
+    <form th:action="@{/workshops/{maWorkshop}/register(maWorkshop=${thongTin.workshop.ma})}"
+          th:object="${form}" method="post">
+        <label for="mssv">MSSV</label>
+        <input type="text" th:field="*{mssv}" placeholder="VD: PS12345">
+
+        <label for="hoTen">Họ tên</label>
+        <input type="text" th:field="*{hoTen}">
+
+        <label for="email">Email</label>
+        <input type="text" th:field="*{email}" inputmode="email">
+
+        <label for="soDienThoai">Số điện thoại</label>
+        <input type="text" th:field="*{soDienThoai}" inputmode="numeric" placeholder="10 chữ số">
+
+        <div class="actions">
+            <button class="button" type="submit">Xác nhận đăng ký</button>
+            <a th:href="@{/workshops}">Quay lại</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

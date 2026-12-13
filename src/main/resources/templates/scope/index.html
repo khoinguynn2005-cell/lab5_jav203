@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Kiểm tra bean scope')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>Kiểm tra bean scope</h1>
+    <p class="muted">Refresh, mở tab mới, mở trình duyệt khác rồi so sánh mã của từng bean.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Scope</th>
+                <th>Mã bean</th>
+                <th>Thời điểm tạo</th>
+                <th>Số lượt truy cập vào bean này</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Singleton</td>
+                <td th:text="${singletonBean.ma}"></td>
+                <td th:text="${#temporals.format(singletonBean.thoiDiemTao, 'HH:mm:ss.SSS')}"></td>
+                <td th:text="${singletonBean.soLuotTruyCap}"></td>
+            </tr>
+            <tr>
+                <td>Application</td>
+                <td th:text="${applicationBean.ma}"></td>
+                <td th:text="${#temporals.format(applicationBean.thoiDiemTao, 'HH:mm:ss.SSS')}"></td>
+                <td th:text="${applicationBean.soLuotTruyCap}"></td>
+            </tr>
+            <tr>
+                <td>Session</td>
+                <td th:text="${sessionBean.ma}"></td>
+                <td th:text="${#temporals.format(sessionBean.thoiDiemTao, 'HH:mm:ss.SSS')}"></td>
+                <td th:text="${sessionBean.soLuotTruyCap}"></td>
+            </tr>
+            <tr>
+                <td>Request</td>
+                <td th:text="${requestBean.ma}"></td>
+                <td th:text="${#temporals.format(requestBean.thoiDiemTao, 'HH:mm:ss.SSS')}"></td>
+                <td th:text="${requestBean.soLuotTruyCap}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Người dùng của phiên này:
+        <span th:text="${#strings.isEmpty(sessionBean.tenNguoiDung)} ? 'chưa đặt tên' : ${sessionBean.tenNguoiDung}"></span>
+    </h2>
+    <form th:action="@{/scope/name}" method="post">
+        <label for="tenNguoiDung">Tên của bạn (lưu trong bean session)</label>
+        <input type="text" id="tenNguoiDung" name="tenNguoiDung" maxlength="50">
+        <div class="actions">
+            <button class="button" type="submit">Lưu tên</button>
+        </div>
+    </form>
+
+    <form class="plain" th:action="@{/scope/reset}" method="post">
+        <div class="actions">
+            <button class="button" type="submit">Hủy phiên (tạo session mới)</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

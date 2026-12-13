@@ -1,0 +1,179 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f6f8;
+    color: #1f2933;
+    line-height: 1.5;
+}
+
+a {
+    color: #c2410c;
+}
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    padding: 14px 24px;
+    background: #ea580c;
+}
+
+.site-header a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+main.narrow {
+    max-width: 560px;
+}
+
+.muted {
+    color: #64748b;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #fff7ed;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 9px 10px;
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.site-info {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+form.plain {
+    margin-top: 16px;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+.choice {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+.choice input {
+    width: auto;
+    margin: 0;
+}
+
+.notification {
+    padding: 14px 16px;
+    white-space: pre-line;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #ea580c;
+    border-radius: 6px;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.button {
+    display: inline-block;
+    padding: 8px 16px;
+    font: inherit;
+    color: #fff;
+    white-space: nowrap;
+    text-decoration: none;
+    background: #ea580c;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    white-space: nowrap;
+    color: #991b1b;
+    background: #fee2e2;
+    border-radius: 999px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border: 1px solid;
+    border-radius: 6px;
+}
+
+.alert.success {
+    color: #166534;
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.alert.error {
+    color: #991b1b;
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.alert.warning {
+    color: #854d0e;
+    background: #fef9c3;
+    border-color: #fde047;
+}

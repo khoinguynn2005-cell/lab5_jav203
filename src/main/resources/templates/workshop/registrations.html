@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Danh sách đăng ký')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <h1>Danh sách đăng ký</h1>
+
+    <p class="muted" th:if="${#lists.isEmpty(danhSachDangKy)}">Chưa có lượt đăng ký nào.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(danhSachDangKy)}">
+        <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>MSSV</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Workshop</th>
+                <th>Thời điểm đăng ký</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="dk : ${danhSachDangKy}">
+                <td th:text="${dk.ma}"></td>
+                <td th:text="${dk.mssv}"></td>
+                <td th:text="${dk.hoTen}"></td>
+                <td th:text="${dk.email}"></td>
+                <td th:text="${dk.soDienThoai}"></td>
+                <td th:text="${tenCacWorkshop[dk.maWorkshop]}"></td>
+                <td th:text="${#temporals.format(dk.thoiDiemDangKy, 'dd/MM/yyyy HH:mm:ss')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
